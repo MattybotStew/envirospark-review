@@ -537,17 +537,51 @@ a { color: inherit; }
 .v2-model .btn--navy:hover { background: var(--ice); }
 .v2-model .v2-list { gap: 0; margin-top: 0; color: #c6d2e3; }
 .v2-model .v2-list li + li { border-top: 1px solid rgba(255, 255, 255, 0.18); margin-top: var(--s3); padding-top: var(--s3); }
-.v2-model .v2-list li::before { background: var(--green); }
+.v2-model .v2-list li::before {
+  mask: none;
+  -webkit-mask: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  background: url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiB2aWV3Qm94PSIwIDAgMTggMTgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJTVkciPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTUgNC41TDYuNzUgMTIuNzVMMyA5IiBzdHJva2Utd2lkdGg9IjEuODc1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzkxQjQ2NCIvPgo8L2c+Cjwvc3ZnPgo=") center / contain no-repeat;
+}
 .v2-model__tag { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--green); font-weight: var(--fw-medium); }
 
 /* Comparison table */
 .compare { margin-top: clamp(var(--s6), 5vw, var(--s10)); }
-.compare__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #fff; }
-.compare__table { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 720px; font-size: var(--fs-small); line-height: var(--lh-small); }
+.compare__intro { display: flex; flex-direction: column; gap: var(--s2); margin-bottom: var(--s4); max-width: 42ch; }
+.compare__intro .compare__title { margin: 0; color: var(--navy); }
+.compare__sub { margin: 0; font-size: var(--fs-body); line-height: var(--lh-small); color: var(--muted); }
+.compare__scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.compare__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  min-width: 720px;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
 .compare__table th, .compare__table td { padding: 22px 28px; text-align: left; vertical-align: top; }
-.compare__table thead th { width: 26%; font-weight: var(--fw-semi); color: #fff; font-size: var(--fs-small); background: var(--navy); }
-.compare__table thead th:first-child { width: 22%; background: transparent; color: var(--navy); }
+.compare__table thead th {
+  width: 26%;
+  font-weight: var(--fw-semi);
+  color: #fff;
+  font-size: var(--fs-small);
+  background: var(--navy);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.compare__table thead th:first-child { width: 22%; border-top-left-radius: 11px; }
+.compare__table thead th:last-child { border-top-right-radius: 11px; }
 .compare__table thead th .compare__tag { color: var(--green); }
+.compare__table tbody tr:last-child th:first-child { border-bottom-left-radius: 11px; }
+.compare__table tbody tr:last-child td:last-child { border-bottom-right-radius: 11px; }
 .compare__title { font-size: var(--fs-h4); line-height: 1.25; font-weight: var(--fw-medium); letter-spacing: -0.01em; }
 .compare__tag { display: block; font-size: var(--fs-micro); color: var(--muted); margin-bottom: 4px; font-weight: var(--fw-medium); }
 .compare__table tbody th { font-weight: var(--fw-semi); color: var(--navy); }
@@ -1083,11 +1117,15 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
         </div>
 
         <div class="compare" id="compare">
+          <div class="compare__intro">
+            <h3 id="compare-h" class="h3 compare__title trim">Compare ownership models</h3>
+            <p class="compare__sub trim">All models include reporting, monitoring, and APIs.</p>
+          </div>
           <div class="compare__scroll">
             <table class="compare__table">
               <thead>
                 <tr>
-                  <th scope="col"><h3 id="compare-h" class="compare__title trim">Compare ownership models</h3></th>
+                  <th scope="col"><span class="sr-only">Feature</span></th>
                   <th scope="col"><span class="compare__tag">Subsidy dependent</span>EnviroSpark-Owned</th>
                   <th scope="col"><span class="compare__tag">One monthly subscription</span>Charging as a Service</th>
                   <th scope="col"><span class="compare__tag">Full ownership</span>Customer-Owned</th>
@@ -1097,12 +1135,11 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
                 <tr><th scope="row">How you pay</th><td>Funded by utility subsidy, <strong><em>where available</em></strong></td><td>Monthly subscription</td><td>Purchase equipment, with financing advisement</td></tr>
                 <tr><th scope="row">Who sets pricing</th><td><span class="compare__them">EnviroSpark</span></td><td><span class="compare__you">You</span></td><td><span class="compare__you">You</span></td></tr>
                 <tr><th scope="row">Charging revenue</th><td><span class="compare__them">EnviroSpark</span></td><td><span class="compare__you">Yours</span></td><td><span class="compare__you">90% to you</span>, <span class="compare__them">10% to EnviroSpark</span></td></tr>
-                <tr><th scope="row">Install and maintenance</th><td><span class="compare__them">EnviroSpark</span></td><td>Included</td><td>A la carte</td></tr>
+                <tr><th scope="row">Install and maintenance</th><td><span class="compare__them">EnviroSpark</span></td><td>Included</td><td>Customer Choice</td></tr>
                 <tr><th scope="row">Availability</th><td>Only where utility funding is active</td><td>All markets</td><td>All markets</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="compare__note">All models include reporting, monitoring, and APIs.</p>
         </div>
       </div>
     </section>
