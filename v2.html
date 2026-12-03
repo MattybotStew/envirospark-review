@@ -225,11 +225,27 @@ a { color: inherit; }
 .is-scrolled .site-header__cta { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12); }
 
 /* Hero: full viewport photo, light headline */
-.v2-hero { position: relative; min-height: 100vh; min-height: 100svh; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: 128px 0 80px; isolation: isolate; overflow: hidden; background: #0b1a1f; }
+.v2-hero {
+  position: relative;
+  min-height: clamp(820px, 112vh, 1200px);
+  min-height: clamp(820px, 112svh, 1200px);
+  color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: stretch;
+  padding: clamp(112px, 11vw, 144px) 0 0;
+  isolation: isolate; overflow: hidden; background: #0b1a1f;
+}
 .v2-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 /* Figma node 7117:16755: uniform navy scrim at 65%, no gradient. */
 .v2-hero__shade { position: absolute; inset: 0; z-index: -1; background: var(--navy); opacity: 0.65; }
-.v2-hero__inner { display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start; margin-top: 0; }
+.v2-hero__inner {
+  display: flex; flex-direction: column; gap: var(--s3); align-items: flex-start;
+  align-self: center;
+  flex: 1 1 auto; justify-content: center;
+  margin-top: 0;
+  /* Width/inset from `.container` — do not set width: 100% or it spans the viewport */
+  padding-block: clamp(var(--s6), 6vw, var(--s10));
+  box-sizing: border-box;
+}
 .v2-hero__main { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s3); width: 100%; }
 .v2-hero__lead { display: grid; grid-template-columns: max-content; justify-items: stretch; gap: var(--s3); max-width: 100%; }
 /* Under 768 the max-content column is wider than the viewport and gets clipped
@@ -242,15 +258,37 @@ a { color: inherit; }
 .v2-hero__caption--lead { margin-top: calc(var(--copy-gap) - var(--s3)); }
 .v2-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
 .v2-hero__explore { color: #fff; text-decoration: none; font-size: var(--fs-small); min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
-/* "Our commitment" blurb, from the client mockup (Main.dc.html). */
-.v2-hero__commit { display: flex; flex-direction: column; gap: 6px; background: #fff; border-radius: 16px; padding: var(--s3); max-width: 360px; }
-.v2-hero__commit-label { display: flex; align-items: center; gap: var(--s1); margin: 0; font-size: 12px; line-height: 1.2; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.v2-hero__commit-label span { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
-.v2-hero__commit-copy { margin: 0; font-size: 17px; line-height: 1.3; font-weight: 700; color: var(--navy); }
+/* Full-width navy commitment banner, flush to hero bottom (v2 only). */
+.v2-hero__commit {
+  position: relative; z-index: 1;
+  flex: none; align-self: stretch;
+  width: 100%;
+  margin: 0;
+  padding: clamp(10px, 1.15vw, var(--s2)) var(--s4);
+  background: var(--navy);
+  box-sizing: border-box;
+}
+.v2-hero__commit-line {
+  width: 100%; max-width: min(1280px, calc(100% - 2 * var(--s4)));
+  margin: 0 auto;
+  font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 400;
+  text-align: center;
+  text-wrap: pretty;
+  color: rgba(255, 255, 255, 0.92);
+}
+.v2-hero__commit-label {
+  display: inline;
+  margin: 0;
+  font-size: inherit; line-height: inherit;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--yellow);
+}
+.v2-hero__commit-copy { display: inline; margin: 0; font: inherit; color: inherit; }
 @media (min-width: 1024px) {
-  .v2-hero__inner { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: var(--s4); }
-  .v2-hero__main { width: auto; flex: 1 1 auto; min-width: 0; }
-  .v2-hero__commit { flex: 0 0 clamp(280px, 22vw, 320px); max-width: none; }
+  .v2-hero__inner { flex-direction: column; align-items: flex-start; justify-content: center; }
+  .v2-hero__main { width: 100%; max-width: 100%; }
 }
 
 /* Proof */
@@ -1123,11 +1161,13 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
             <a class="v2-hero__explore" href="#l3">Explore L3 Construction <span aria-hidden="true">&darr;</span></a>
           </div>
         </div>
-        <aside class="v2-hero__commit" aria-label="Our commitment">
-          <p class="v2-hero__commit-label"><span aria-hidden="true"></span>Our commitment</p>
-          <p class="v2-hero__commit-copy">We don't install and walk away. The EnviroSpark team keeps the network at 98% uptime.</p>
-        </aside>
       </div>
+      <aside class="v2-hero__commit" aria-label="Our commitment">
+        <p class="v2-hero__commit-line">
+          <span class="v2-hero__commit-label">Our commitment:</span>
+          <span class="v2-hero__commit-copy">We don't install and walk away. The EnviroSpark team keeps the network at 98% uptime.</span>
+        </p>
+      </aside>
     </section>
 
     <!-- Numbers -->
