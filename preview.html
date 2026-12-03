@@ -2424,27 +2424,32 @@ h3, .h3 { font-size: var(--fs-h3); font-weight: 600; }
   buildDots();
 })();
 
-  /* ---------- Driver ZIP finder (no backend wired yet) ---------- */
+  /* ---------- Driver ZIP → live WP Go Maps store locator (envirosparkenergy.com) ---------- */
   const zipForm = document.querySelector("[data-zip-form]");
   if (zipForm) {
     const status = zipForm.querySelector(".drivers__status");
+    const origin = zipForm.dataset.locatorOrigin || "https://envirosparkenergy.com/";
+    const mapId = zipForm.dataset.locatorMapId || "wpgmza_map_1";
     zipForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const zip = zipForm.querySelector("#zip");
-      const ok = /^\d{5}(-\d{4})?$/.test((zip.value || "").trim());
-      zip.setAttribute("aria-invalid", String(!ok));
+      const zipInput = zipForm.querySelector("#zip");
+      const raw = (zipInput?.value || "").trim();
+      const ok = /^\d{5}(-\d{4})?$/.test(raw);
+      zipInput?.setAttribute("aria-invalid", String(!ok));
       if (!ok) {
-        zip.focus();
+        zipInput?.focus();
         if (status) {
           status.hidden = false;
           status.textContent = "Enter a 5-digit U.S. ZIP code.";
         }
         return;
       }
-      if (status) {
-        status.hidden = false;
-        status.textContent = "We’ll show nearby ports here once the locator is connected.";
-      }
+      if (status) status.hidden = true;
+      const query = `${raw}, USA`;
+      const url = new URL(origin);
+      url.searchParams.set("sl_query", query);
+      url.hash = mapId;
+      window.location.assign(url.toString());
     });
   }
 
