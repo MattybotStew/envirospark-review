@@ -2424,11 +2424,11 @@ h3, .h3 { font-size: var(--fs-h3); font-weight: 600; }
   buildDots();
 })();
 
-  /* ---------- Driver ZIP → live WP Go Maps store locator (envirosparkenergy.com) ---------- */
+  /* ---------- Driver ZIP → /get-started/ WP Go Maps locator (sl_query; needs WP/plugin on that page) ---------- */
   const zipForm = document.querySelector("[data-zip-form]");
   if (zipForm) {
     const status = zipForm.querySelector(".drivers__status");
-    const origin = zipForm.dataset.locatorOrigin || "https://envirosparkenergy.com/";
+    const origin = zipForm.dataset.locatorOrigin || "https://envirosparkenergy.com/get-started/";
     const mapId = zipForm.dataset.locatorMapId || "wpgmza_map_1";
     zipForm.addEventListener("submit", (e) => {
       e.preventDefault();
