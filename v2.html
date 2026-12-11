@@ -1083,9 +1083,18 @@ a { color: inherit; }
   color: var(--navy);
   text-wrap: pretty;
 }
+.v2-close__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  width: 100%;
+  margin-top: calc(var(--action-gap) - var(--copy-gap));
+}
 .v2-close .v2-actions {
   justify-content: center;
-  margin-top: calc(var(--action-gap) - var(--copy-gap));
+  width: 100%;
+  margin-top: 0;
 }
 .v2-close .btn--navy {
   background: var(--navy);
@@ -1096,22 +1105,13 @@ a { color: inherit; }
   background: var(--navy-2);
   transform: translateY(-1px);
 }
-.v2-close .btn--white {
-  background: #fff;
+.v2-close .btn--tonal {
+  background: rgba(1, 24, 62, 0.14);
   color: var(--navy);
   box-shadow: none;
 }
-.v2-close .btn--white:hover {
-  background: var(--ice);
-  transform: translateY(-1px);
-}
-.v2-close .btn--surface {
-  background: var(--yellow);
-  color: var(--navy);
-  box-shadow: inset 0 0 0 1.5px var(--navy);
-}
-.v2-close .btn--surface:hover {
-  background: rgba(1, 24, 62, 0.08);
+.v2-close .btn--tonal:hover {
+  background: rgba(1, 24, 62, 0.22);
   transform: translateY(-1px);
 }
 .v2-close .text-link {
@@ -1119,12 +1119,13 @@ a { color: inherit; }
   font-size: var(--fs-small);
   line-height: var(--lh-small);
   font-weight: var(--fw-medium);
-  text-underline-offset: 3px;
+  text-decoration-color: rgba(1, 24, 62, 0.45);
+  text-underline-offset: 4px;
 }
 .v2-close .text-link:hover,
 .v2-close .text-link:focus-visible {
-  color: var(--navy-2);
-  opacity: 0.8;
+  color: var(--navy);
+  text-decoration-color: var(--navy);
 }
 .v2-close :focus-visible { outline-color: var(--navy); }
 .v2-contact { background: #fff; color: var(--navy); padding: var(--section) 0; }
@@ -1771,10 +1772,12 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
         <div class="v2-close__panel">
           <h2 id="quote-title" class="v2-close__title h2 trim">Let's build the right charging solution for your customers.</h2>
           <p class="lead trim">Tell us about your property or project and our team will recommend the model that fits.</p>
-          <div class="v2-actions">
-            <a class="btn btn--navy" href="https://envirosparkenergy.com/get-started/">Get a Project Quote</a>
-            <a class="btn btn--white" href="https://envirosparkenergy.com/get-started/">Set Up a Site Assessment</a>
-            <a class="btn btn--surface" href="https://envirosparkenergy.com/get-started/">Not sure yet? Talk to our team</a>
+          <div class="v2-close__cta">
+            <div class="v2-actions">
+              <a class="btn btn--navy" href="https://envirosparkenergy.com/get-started/">Get a Project Quote</a>
+              <a class="btn btn--tonal" href="https://envirosparkenergy.com/get-started/">Set Up a Site Assessment</a>
+            </div>
+            <a class="text-link" href="https://envirosparkenergy.com/get-started/">Not sure yet? Talk to our team</a>
           </div>
         </div>
       </div>
