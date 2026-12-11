@@ -57,6 +57,8 @@
   --fs-micro: clamp(12px, 0.85vw, 13px);
   /* L3 “Built for” pills: floors at 13px when the row is tight (tablet). */
   --fs-built-pill: clamp(13px, 0.75rem + 0.45vw, 14px);
+  /* Card body copy: 20px at 1440, fluid down to 17px. (Figma comment 2042877686.) */
+  --fs-card-copy: clamp(17px, 1.4vw, 20px);
   --fw-light: 400;
   --fw-medium: 500;
   --fw-semi: 600;
@@ -110,7 +112,7 @@ a { color: inherit; }
 .h4 { font-size: var(--fs-h4); line-height: 1.25; letter-spacing: -0.01em; font-weight: var(--fw-medium); }
 .lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--navy); letter-spacing: -0.01em; }
 .body { font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text); }
-.v2-label { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--green-ink); letter-spacing: 0; font-weight: var(--fw-medium); }
+.v2-label { font-size: var(--fs-body); line-height: var(--lh-small); color: var(--green-ink); letter-spacing: 0; font-weight: var(--fw-medium); }
 
 /* Buttons */
 .btn {
@@ -212,7 +214,7 @@ a { color: inherit; }
   padding: 12px 28px;
   font-size: 16px;
   font-weight: var(--fw-semi);
-  color: var(--slate);
+  color: var(--navy);
   border-radius: 23px;
   box-shadow: 0 2px 4px rgba(255, 215, 0, 0.3);
   transition: transform 0.34s var(--ease), box-shadow 0.34s var(--ease), background-color 0.34s var(--ease);
@@ -520,7 +522,7 @@ a { color: inherit; }
   font-weight: var(--fw-semi);
 }
 .v2-card--l2 .v2-card__link { color: #fff; }
-.v2-card__body p:not(.v2-label) { color: var(--text); max-width: 48ch; }
+.v2-card__body p:not(.v2-label) { color: var(--text); max-width: 48ch; font-size: var(--fs-card-copy); }
 .v2-card .h3 { margin-top: 0; }
 .v2-card--l2 { background: var(--navy); }
 .v2-card--l2 .v2-label { color: var(--green); }
@@ -560,7 +562,7 @@ a { color: inherit; }
 .v2-ownership { background: #fff; }
 .v2-model { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s5); background: var(--navy); color: #fff; border-radius: 20px; }
 .v2-model .h3 { color: #fff; }
-.v2-model p { color: #c6d2e3; }
+.v2-model p { color: #c6d2e3; font-size: var(--fs-card-copy); }
 .v2-model p strong { color: #fff; font-weight: var(--fw-medium); }
 .v2-model .btn { align-self: flex-start; margin-top: auto; }
 .v2-model .btn--navy { background: #fff; color: var(--navy); }
@@ -661,7 +663,7 @@ a { color: inherit; }
 .v2-why__icon svg,
 .network__grid .net-card__icon svg { display: block; width: 22px; height: 22px; }
 .v2-support-card h3 { margin: 0; font-size: var(--fs-h4); line-height: 1.25; letter-spacing: -0.01em; font-weight: var(--fw-semi); color: var(--navy); }
-.v2-support-card p { margin: 0; font-size: var(--fs-small); line-height: 1.55; color: var(--text); }
+.v2-support-card p { margin: 0; font-size: var(--fs-card-copy); line-height: 1.55; color: var(--text); }
 @media (min-width: 1024px) {
   .v2-support__wrap { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: var(--s6) var(--s8); }
   .v2-support__grid { gap: var(--s3) var(--s4); }
@@ -704,22 +706,22 @@ a { color: inherit; }
 .v2-l3-flow__mark svg { display: block; width: 22px; height: 22px; }
 .v2-l3-flow__mark--done { color: var(--green); }
 .v2-l3-flow__card h3 { margin: 0; padding-right: 0; font-size: var(--fs-h4); line-height: 1.25; letter-spacing: -0.01em; font-weight: var(--fw-medium); color: var(--navy); }
-.v2-l3-flow__card p { margin: 0; color: var(--text); font-size: var(--fs-body); line-height: var(--lh-body); }
+.v2-l3-flow__card p { margin: 0; color: var(--text); font-size: var(--fs-card-copy); line-height: var(--lh-body); }
 .v2-l3__built {
-  display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: center;
-  flex: none; gap: var(--s2); width: 100%; text-align: center;
+  display: flex; flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-start;
+  flex: none; gap: var(--s2); width: 100%; text-align: left;
 }
 .v2-l3 .v2-built__label {
   margin: 0; color: var(--support-stat-caption); font-size: var(--fs-built-pill); font-weight: var(--fw-medium);
   line-height: 1.25; flex: none; white-space: nowrap;
 }
 .v2-l3 .v2-built {
-  display: flex; flex: 1 1 auto; flex-wrap: nowrap; align-items: stretch; gap: var(--s1); min-width: 0; max-width: 100%;
-  margin: 0; padding: 0; list-style: none;
+  display: flex; flex: none; flex-wrap: nowrap; align-items: stretch; gap: var(--s1); min-width: 0; max-width: 100%;
+  width: 100%; margin: 0; padding: 0; list-style: none;
 }
 .v2-l3 .v2-built li {
-  display: flex; align-items: center; justify-content: center; flex: 1 1 0; min-width: 0; margin: 0; min-height: 44px;
-  padding: var(--s1) clamp(4px, 0.45vw, 8px); background: transparent; border: 1px solid var(--green);
+  display: flex; align-items: center; justify-content: center; flex: 0 0 auto; min-width: 0; margin: 0; min-height: 44px;
+  padding: var(--s1) var(--s2); background: transparent; border: 1px solid var(--yellow);
   border-radius: 999px; color: #fff; font-size: var(--fs-built-pill); font-weight: var(--fw-semi); line-height: 1.25;
   text-align: center;
   white-space: nowrap; box-sizing: border-box;
@@ -729,7 +731,7 @@ a { color: inherit; }
 /* Network: same photo carousel as the redesign */
 .pill {
   align-self: flex-start; display: inline-flex; align-items: center;
-  color: var(--green-ink); font-size: var(--fs-micro); font-weight: var(--fw-semi); line-height: 1;
+  color: var(--green-ink); font-size: var(--fs-small); font-weight: var(--fw-semi); line-height: 1;
   letter-spacing: 0.12em; text-transform: uppercase;
 }
 .sec-eyebrow { margin: 0; display: flex; }
@@ -829,7 +831,7 @@ a { color: inherit; }
   color: var(--navy);
 }
 .network__grid .net-card--feature p {
-  font-size: var(--fs-small);
+  font-size: var(--fs-card-copy);
   line-height: var(--lh-small);
   color: var(--text);
 }
@@ -894,7 +896,7 @@ a { color: inherit; }
   padding: var(--s5); background: #fff; border-radius: 16px; box-sizing: border-box;
 }
 .v2-why__grid h3 { font-size: var(--fs-h3); letter-spacing: -0.02em; line-height: var(--lh-sub); }
-.v2-why__grid p { color: var(--text); max-width: 48ch; }
+.v2-why__grid p { color: var(--text); max-width: 48ch; font-size: var(--fs-card-copy); }
 
 /* Trusted */
 .v2-trusted { background: var(--page); padding: var(--section) 0; }
@@ -1245,6 +1247,8 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
     font-size: var(--fs-micro);
     line-height: 1.25;
   }
+  /* Three chips on the left, two pushed to the right (Figma 7181:30211). */
+  .v2-l3 .v2-built li:nth-child(3) { margin-right: auto; }
 }
 
 /* Below 1024px: sections stack */
@@ -1258,6 +1262,7 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
   .v2-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v2-proof__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v2-l3-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v2-l3 .v2-built { flex-wrap: wrap; }
 }
 
 /* Phone */
@@ -1270,11 +1275,11 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
   .network__grid { grid-template-columns: minmax(0, 1fr); }
   .v2-l3__intro { max-width: none; }
   .v2-l3-flow { grid-template-columns: minmax(0, 1fr); }
-  .v2-l3__built { justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
-  .v2-l3 .v2-built { flex: none; }
+  .v2-l3 .v2-built { flex-wrap: wrap; }
+  .v2-l3 .v2-built li { flex: 0 0 auto; }
   .v2-l3 .v2-built__label,
   .v2-l3 .v2-built li { font-size: var(--fs-small); line-height: 1.35; }
-  .v2-l3 .v2-built li { flex: 0 0 auto; padding-inline: var(--s2); }
+  .v2-l3 .v2-built li { padding-inline: var(--s2); }
   .v2-proof__grid { grid-template-columns: minmax(0, 1fr); }
   .v2-drivers__bar { padding: var(--s3); flex-direction: column; align-items: stretch; }
   .v2-drivers__form { width: 100%; }
@@ -1551,7 +1556,7 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
             <h2 id="network-title" class="h2 trim">We're the operator, not just the installer.</h2>
             <p class="lead trim">EnviroSpark is a Charge Point Operator (CPO). We own and operate our own charging network, running on a comprehensive, industry-leading software stack. Site hosts get one accountable partner and full visibility into how every charger performs.</p>
             <div class="hero-a__actions">
-              <a class="btn btn--navy" href="#quote">Request a Platform Demo</a>
+              <a class="btn btn--yellow" href="#quote">Request a Platform Demo</a>
               <a class="text-link" href="#quote">Ask about API integrations</a>
             </div>
           </div>
@@ -1726,12 +1731,20 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
       <div class="container">
         <div class="v2-quotes">
           <figure>
-            <blockquote class="trim">“EnviroSpark has been a valued partner in our Make Ready Program since 2021, sharing our goals to deploy public EV charging infrastructure across Georgia and accelerate electric transportation statewide.”</blockquote>
-            <figcaption><strong class="trim">Caitlin Hilliard</strong><span>Georgia Power</span></figcaption>
+            <blockquote class="trim">“EnviroSpark recently completed a successful pilot installation of 32 electric vehicle chargers at the high-traffic parking garage of Sutter’s Alta Bates Summit Medical Center in Oakland. We’ve received overwhelmingly positive feedback from patients, families, employees and physicians.”</blockquote>
+            <figcaption><strong class="trim">Angel Borja</strong><span>Senior Director for Acute Facilities Management, Greater San Francisco and East Bay Division, Sutter Health</span></figcaption>
           </figure>
           <figure>
-            <blockquote class="trim">“EnviroSpark recently completed a successful pilot installation of 32 electric vehicle chargers at the high-traffic parking garage of Sutter’s Alta Bates Summit Medical Center in Oakland. We’ve received overwhelmingly positive feedback from patients, families, employees and physicians.”</blockquote>
-            <figcaption><strong class="trim">Angel Borja</strong><span>Sutter Health</span></figcaption>
+            <blockquote class="trim">“With EnviroSpark, we’ve found a partner that shares our vision for accelerating EV adoption through a seamless charging experience. As we continue to expand in North America, access to reliable and mission-aligned operators like EnviroSpark ensures we’re delivering the scale and quality our users expect.”</blockquote>
+            <figcaption><strong class="trim">Casper Rasmussen</strong><span>CEO and Co-Founder of Monta</span></figcaption>
+          </figure>
+          <figure>
+            <blockquote class="trim">“Providing guests with more EV-charging convenience is a natural next step for IHG. With iconic road-trip brands such as Holiday Inn and Holiday Inn Express, taking care of travelers on the road is core to what we do every day. Through our agreement with EnviroSpark, we’re providing even more options for IHG owners to install EVCs at hotels while making travel easier for a growing segment of sustainability-minded travelers.”</blockquote>
+            <figcaption><strong class="trim">Brian McGuinness</strong><span>SVP of Global Guest Experience, IHG Hotels &amp; Resorts</span></figcaption>
+          </figure>
+          <figure>
+            <blockquote class="trim">“EnviroSpark has been a valued partner in our Make Ready Program since 2021, sharing our goals to deploy public EV charging infrastructure across Georgia and accelerate electric transportation statewide.”</blockquote>
+            <figcaption><strong class="trim">Caitlin Hilliard</strong><span>Electric Transportation Supervisor at Georgia Power Company</span></figcaption>
           </figure>
         </div>
       </div>
