@@ -27,6 +27,7 @@
   --green: #94ba65;
   --green-ink: #4a6a24;
   --green-deep: #3a5a1c;
+  --linkedin: #0a66c2;
   --page: #f7f9fc;
   --sand: #f6f3e4;
   --support-wash: #f1f7ea;
@@ -820,6 +821,114 @@ a { color: inherit; }
 .v2-why__grid h3 { font-size: var(--fs-h3); letter-spacing: var(--ls-sub); line-height: var(--lh-sub); }
 .v2-why__grid p { color: var(--text); max-width: 52ch; font-size: var(--fs-card-copy); line-height: var(--lh-small); }
 
+/* LinkedIn feed placeholder: horizontal scroll of skeleton post cards */
+.v2-linkedin { background: #fff; }
+.v2-linkedin__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  flex-wrap: wrap;
+}
+.v2-linkedin__heading { display: flex; align-items: center; gap: var(--s3); min-width: 0; }
+.v2-linkedin__mark {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 10px;
+  background: var(--linkedin);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.v2-linkedin__mark svg { display: block; width: 22px; height: 22px; }
+.v2-linkedin__tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semi);
+  line-height: 1;
+  white-space: nowrap;
+}
+.v2-linkedin__note {
+  margin: var(--s2) 0 0;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+.v2-linkedin__scroller {
+  margin-top: var(--s5);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
+  padding-bottom: var(--s2);
+}
+.v2-linkedin__track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: var(--s3);
+  align-items: stretch;
+  width: 100%;
+}
+.v2-linkedin__card {
+  flex: 0 0 calc((100% - 2 * var(--s3)) / 3);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  padding: var(--s5);
+  background: var(--ice);
+  border-radius: 20px;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+}
+.v2-linkedin__card-head { display: flex; align-items: center; gap: var(--s2); }
+.v2-linkedin__avatar {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  background: rgba(1, 24, 62, 0.12);
+}
+.v2-linkedin__meta { display: flex; flex-direction: column; gap: var(--s1); flex: 1 1 auto; min-width: 0; }
+.v2-linkedin__bar {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(1, 24, 62, 0.12);
+}
+.v2-linkedin__bar--name { width: 52%; height: 12px; background: rgba(1, 24, 62, 0.22); }
+.v2-linkedin__bar--sub { width: 34%; height: 8px; }
+.v2-linkedin__body { display: flex; flex-direction: column; gap: var(--s2); }
+.v2-linkedin__body .v2-linkedin__bar { height: 12px; }
+.v2-linkedin__body .v2-linkedin__bar--short { width: 68%; }
+.v2-linkedin__media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  background: rgba(1, 24, 62, 0.08);
+}
+.v2-linkedin__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: auto;
+}
+.v2-linkedin__foot .v2-linkedin__bar { flex: 1 1 0; height: 8px; }
+.v2-linkedin__card:nth-child(2) .v2-linkedin__bar--short { width: 50%; }
+.v2-linkedin__card:nth-child(3) .v2-linkedin__bar--short { width: 80%; }
+
 /* Trusted */
 .v2-trusted { background: var(--page); padding: var(--section) 0; }
 .v2-trusted__title {
@@ -1240,6 +1349,7 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
   .v2-head { grid-template-columns: minmax(0, 1fr); }
   .v2-head__cta { justify-self: start; grid-row: auto; grid-column: 1; }
   .v2-cards, .v2-models, .v2-why__grid { grid-template-columns: minmax(0, 1fr); }
+  .v2-linkedin__card { flex-basis: calc((100% - var(--s3)) / 2); }
   .v2-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v2-proof__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v2-l3-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1272,6 +1382,7 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
   .v2-quotes__dots { margin-top: var(--s2); }
   .v2-proof__grid { grid-template-columns: minmax(0, 1fr); }
   .v2-drivers__bar { padding: var(--s4); flex-direction: column; align-items: stretch; }
+  .v2-linkedin__card { flex-basis: 86%; padding: var(--s4); }
   .v2-support__grid { grid-template-columns: minmax(0, 1fr); }
   .v2-footer__list a { min-height: 44px; padding-block: 0; }
   .v2-footer__grid { grid-template-columns: minmax(0, 1fr); }
@@ -1682,6 +1793,75 @@ html.can-reveal .reveal.is-in { opacity: 1; transform: none; transition: opacity
             <span class="v2-why__icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 18.5 9.5"/><path d="M4 20h4l10.2-10.2a2.1 2.1 0 0 0 0-3L16.2 4.8a2.1 2.1 0 0 0-3 0L3 15v5Z"/></svg></span>
             <h3 class="trim">Tailored</h3><p>Custom deal terms, ownership models, and consultative guidance built on thousands of installs.</p>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LinkedIn (placeholder for embedded feed) -->
+    <section class="v2-linkedin section reveal" id="linkedin" aria-labelledby="linkedin-title">
+      <div class="container">
+        <div class="v2-linkedin__head">
+          <div class="v2-linkedin__heading">
+            <span class="v2-linkedin__mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg></span>
+            <h2 id="linkedin-title" class="h2-sm">LinkedIn feed</h2>
+          </div>
+          <span class="v2-linkedin__tag">Placeholder</span>
+        </div>
+        <p class="v2-linkedin__note">Embedded LinkedIn posts will scroll here. <span class="sr-only">These cards are decorative placeholders.</span></p>
+        <div class="v2-linkedin__scroller" role="region" aria-label="LinkedIn feed placeholder preview" tabindex="0">
+          <ul class="v2-linkedin__track" role="list" aria-hidden="true">
+            <li class="v2-linkedin__card">
+              <div class="v2-linkedin__card-head">
+                <span class="v2-linkedin__avatar"></span>
+                <span class="v2-linkedin__meta"><span class="v2-linkedin__bar v2-linkedin__bar--name"></span><span class="v2-linkedin__bar v2-linkedin__bar--sub"></span></span>
+              </div>
+              <div class="v2-linkedin__body">
+                <span class="v2-linkedin__bar"></span>
+                <span class="v2-linkedin__bar"></span>
+                <span class="v2-linkedin__bar v2-linkedin__bar--short"></span>
+              </div>
+              <span class="v2-linkedin__media"></span>
+              <div class="v2-linkedin__foot">
+                <span class="v2-linkedin__bar"></span>
+                <span class="v2-linkedin__bar"></span>
+                <span class="v2-linkedin__bar"></span>
+              </div>
+            </li>
+            <li class="v2-linkedin__card">
+              <div class="v2-linkedin__card-head">
+                <span class="v2-linkedin__avatar"></span>
+                <span class="v2-linkedin__meta"><span class="v2-linkedin__bar v2-linkedin__bar--name"></span><span class="v2-linkedin__bar v2-linkedin__bar--sub"></span></span>
+              </div>
+              <div class="v2-linkedin__body">
+                <span class="v2-linkedin__bar"></span>
+                <span class="v2-linkedin__bar"></span>
+                <span class="v2-linkedin__bar v2-linkedin__bar--short"></span>
+              </div>
+              <span class="v2-linkedin__media"></span>
+              <div class="v2-linkedin__foot">
+                <span class="v2-linkedin__bar"></span>
+                <span class="v2-linkedin__bar"></span>
+                <span class="v2-linkedin__bar"></span>
+              </div>
+            </li>
+            <li class="v2-linkedin__card">
+              <div class="v2-linkedin__card-head">
+                <span class="v2-linkedin__avatar"></span>
+                <span class="v2-linkedin__meta"><span class="v2-linkedin__bar v2-linkedin__bar--name"></span><span class="v2-linkedin__bar v2-linkedin__bar--sub"></span></span>
+              </div>
+              <div class="v2-linkedin__body">
+                <span class="v2-linkedin__bar"></span>
+                <span class="v2-linkedin__bar"></span>
+                <span class="v2-linkedin__bar v2-linkedin__bar--short"></span>
+              </div>
+              <span class="v2-linkedin__media"></span>
+              <div class="v2-linkedin__foot">
+                <span class="v2-linkedin__bar"></span>
+                <span class="v2-linkedin__bar"></span>
+                <span class="v2-linkedin__bar"></span>
+              </div>
+            </li>
+          </ul>
         </div>
       </div>
     </section>
